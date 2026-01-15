@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Form submittion assignment</title>
+        <style>
+            body{
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                max-height: 100%;
+                max-width: 100%;
+                background-color: rgb(248, 246, 246);
+            }
+            fieldset{
+                display: flex;
+                flex-direction: column;
+                align-items: start;
+                gap:10px;
+                font-size: large;
+                max-width: 250px;
+                border-radius: 30px;
+                border: 3px solid brown;
+                padding:20px;
+                box-shadow: 5px 15px 40px 2px rgb(116, 110, 110);
+            }
+            ul{
+              list-style: none;   
+            }
+            button{
+                background-color: rgb(230, 174, 174);
+                padding: 5px;
+                font-size: 15px;
+                border: firebrick;
+                border-radius: 10px;
+            }
+            button:hover{
+                transform: translate(0px,-10px);
+                transform: scale(1.1);
+            }
+            h1{
+                color: brown;
+            }
+            .hidden{
+                display: none;
+            }
+            input{
+                border-radius: 5px;
+            }
+            label{
+                color: brown;
+                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            }
+            legend{
+                font-weight: bold;
+            }
+            #heading{
+                border-bottom: 2px solid brown;
+            }
+        </style>
+        <script> 
+            function fieldData(){
+                let form = document.getElementById('form')
+                form.addEventListener("submit",(e)=>{
+                    e.preventDefault();
+                    let data = new FormData(form)
+                    let text = document.getElementById("text")
+                    let fname=data.get("firstname")
+                    let lname=data.get("lastname")
+                    let age=data.get("age")
+                    let skills=data.getAll("skills[]")
+                    try{
+                        if(skills.includes("python") && skills.includes("javascript")){
+                            form.classList.add("hidden")
+                            text.innerHTML=`My name is ${fname} ${lname} and I am good in both python and javascript`
+                        }
+                        else if(!skills.includes("python")){
+                            form.classList.add("hidden")
+                            text.innerHTML=`My name is ${fname} ${lname} and I am good in javascript`
+                        }
+                        else{
+                            form.classList.add("hidden")
+                            text.innerHTML=`My name is ${fname} ${lname} and I am good in  python `
+                        }
+                    }catch(e){
+                        console.log(e)
+                    }
+                })
+            }
+        </script>
+    </head>
+    <body>
+        <h1 id="heading">Assignment reg No: SCT211-0012/2025 PETER MUNENE</h1>
+        <form id="form">
+            <fieldset>
+                <legend>My Info</legend>
+                <label for="fname">
+                    firstname:
+                    <input required name="firstname" id="fname" type="text" placeholder="enter firstname"/>
+                </label>
+                <label for="lname">
+                    lastname:
+                    <input required  name="lastname" id="lname" type="text" placeholder="enter lastname" />
+                </label>
+                <label for="age">
+                    Age:<br/>
+                    <input required  name="age" id="age" type="number" placeholder="enter age" min=0 />
+                </label>
+                <label for="skills">
+                    skills:
+                    <ul id="skills">
+                        <li><input name="skills[]" type="checkbox" value="python"/>python</li>
+                        <li><input name="skills[]" type="checkbox" value="javascript"/>java script</li>
+                    </ul>
+                </label>
+                <button type="submit" onclick="fieldData()">
+                    Submit
+                </button>
+            </fieldset>
+        </form>
+        <h1 id="text"></h1>
+    </body>
+</html>
